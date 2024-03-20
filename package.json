@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "dev:backend": "cd backend && pnpm start:dev",
+    "build": "node init && next build",
+    "dev": "node init && next dev",
+    "dev:backend": "node init && cd backend && pnpm start:dev",
     "lint": "next lint",
     "setup": "pnpm setup:backend && pnpm setup:frontend",
     "setup:backend": "cd backend && pnpm install",
     "setup:frontend": "pnpm install",
-    "start": "next start",
+    "start": "node init && next start",
     "prepare": "husky install"
   },
   "prettier": "@vercel/style-guide/prettier",

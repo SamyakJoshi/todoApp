@@ -4,8 +4,8 @@
   "description": "typescript node js graphql mongo db todo list",
   "main": "index.js",
   "scripts": {
-    "start": "node --es-module-specifier-resolution=node ./src/index.js",
-    "dev": "tsnd --respawn --transpile-only ./src/index.ts"
+    "start": "node init && node --es-module-specifier-resolution=node ./src/index.js",
+    "dev": "node init && tsnd --respawn --transpile-only ./src/index.ts"
   },
   "author": "",
   "license": "ISC",
