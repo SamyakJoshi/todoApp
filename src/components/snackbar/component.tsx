@@ -16,11 +16,15 @@ interface SnackbarProps extends BaseSnackbarProps, PropsWithChildren {}
 
 function Snackbar({
   children,
-  position = 'bottom',
+  position = 'top',
   type = 'info',
   // duration = 5000,
 }: SnackbarProps) {
-  const [snackbarItem, setSnackbarItem] = useState<ReactNode[]>([]);
+  const [snackbarItem, setSnackbarItem] = useState<ReactNode[]>([
+    children,
+    children,
+    children,
+  ]);
 
   // const [isActive, setIsActive] = useState(false);
 
@@ -33,12 +37,12 @@ function Snackbar({
 
   // setTimeout(hideSnackbar, duration);
 
-  useEffect(() => {
-    setInterval(() => {
-      console.log('snackbar');
-      setSnackbarItem([...snackbarItem, children]);
-    }, 3000);
-  });
+  // useEffect(() => {
+  //   setInterval(() => {
+  //     console.log('snackbar');
+  //     setSnackbarItem([...snackbarItem, children]);
+  //   }, 3000);
+  // });
 
   const sn = snackbarItem.map((item, index) => {
     const snackbarClasses = snackbarVariants({ position, type });
@@ -48,14 +52,14 @@ function Snackbar({
       <div
         className={twMerge(snackbarClasses)}
         key={index}
-        style={{ bottom: `${index * 40}px` }}
+        style={{ [position]: `${index * 40}px` }}
       >
         {item}
       </div>
     );
   });
 
-  return <div className="fixed">{sn}</div>;
+  return <div className="fixed m-6">{sn}</div>;
 }
 
 export default Snackbar;
